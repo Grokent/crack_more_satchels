@@ -1,0 +1,9 @@
+bin/
+obj/
+tools/
+release/
+dist/
+thunderstore/dist/
+thunderstore/candidates/
+*.publish.json
+AGENTS.md

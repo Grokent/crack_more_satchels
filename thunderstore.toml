@@ -1,0 +1,24 @@
+# Thunderstore packaging config for CRACK - More Satchels.
+# See the Thunderstore workspace README for packaging rules.
+
+[defaults]
+namespace = "Grokent"
+community = "crack"
+icon = "thunderstore/icon.png"
+readme = "thunderstore/README.md"
+changelog = "thunderstore/CHANGELOG.md"
+nsfw = false
+
+[defaults.version]
+file = "src/CrackHotbar8/Hotbar8Plugin.cs"
+regex = 'Version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"'
+
+[[package]]
+name = "More_Satchels"
+description = "Raises the hotbar from 4 to 8 slots. Satchels now unlock slots 5-8, with keys 1-8 and saved slot counts."
+website_url = ""
+categories = ["mods"]
+dependencies = ["BepInEx-BepInExPack-5.4.2305"]
+
+[package.payload]
+"src/CrackHotbar8/bin/Release/CrackHotbar8.dll" = "BepInEx/plugins/CrackHotbar8/"

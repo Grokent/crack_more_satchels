@@ -1,0 +1,128 @@
+CRACK — 8 Hotbar Slots
+======================
+
+This package includes:
+  - the CrackHotbar8 plugin
+  - BepInEx 5.4.23.6 (Linux + Windows loaders, shared managed core)
+  - installer scripts that copy everything into place and configure Steam
+    launch options correctly for your platform
+
+Requirements
+------------
+- CRACK AppID 4312190
+- Linux (native) or Windows
+- Steam must be closed while the installer edits its launch options
+
+Install (recommended)
+---------------------
+1. Close Steam completely: Steam > Exit.
+
+2. Extract this zip into the game folder:
+     .../steamapps/common/CRACK/
+   The folder should contain CRACK.x86_64 (Linux) or CRACK.exe (Windows).
+
+3. Run the installer:
+
+   Linux:
+     cd .../steamapps/common/CRACK
+     ./install-linux.sh
+
+   Windows:
+     double-click install-windows.bat
+     (or: powershell -ExecutionPolicy Bypass -File .\install-windows.ps1)
+
+   If you extracted the zip elsewhere (Downloads, a subfolder inside the game
+   folder, etc.), run the installer from there. It searches for the payload and
+   the game folder, and prompts for the path if it cannot find it. The Windows
+   .bat keeps the window open and writes a log to
+   %TEMP%\CrackHotbar8-install.log.
+
+   Linux override:
+     GAME_DIR=/path/to/CRACK ./install-linux.sh
+
+   Windows override:
+     install-windows.bat -GameDir "C:\path\to\CRACK"
+
+4. Start Steam and launch CRACK normally.
+
+The installers copy BepInEx and the plugin first, then configure Steam. The
+Linux installer sets the native preload command. On Windows no launch option is
+needed: BepInEx loads through winhttp.dll, and the installer clears any old
+BepInEx/Proton entry that would otherwise cause the game to fail to start.
+
+If Steam is running, installers keep the window open and ask you to close Steam
+and retry (or skip and set the option manually). On Windows, if the game is
+under Program Files, right-click install-windows.bat and choose "Run as
+administrator".
+
+The Linux installer sets:
+  ./run_bepinex.sh %command%
+for the native Linux build.
+
+On native Windows, leave Launch Options empty. The Windows installer removes an
+old BepInEx/Proton entry automatically. (The WINEDLLOVERRIDES form is only needed
+when running the Windows build under Proton on Linux.)
+
+The installer writes a backup of localconfig.vdf next to the original:
+  localconfig.vdf.CrackHotbar8.bak
+
+Manual install
+--------------
+If you prefer not to run the installer:
+
+1. Copy the package contents into the game folder.
+2. Linux: right-click CRACK > Properties > Launch Options, set:
+     ./run_bepinex.sh %command%
+3. Windows: leave Launch Options empty. If an old entry such as
+   WINEDLLOVERRIDES=... or ./run_bepinex.sh is present, clear it.
+4. Make sure run_bepinex.sh is executable on Linux:
+     chmod +x run_bepinex.sh
+
+Verify
+------
+BepInEx/LogOutput.log should contain:
+
+  [Info   : CRACK - 8 Hotbar Slots] 8-slot hotbar loaded (limit 8); keys 1-8 select slots 1-8.
+
+If you see a Harmony patch error instead, the game build has changed its
+signatures; the plugin leaves the game unmodified rather than crash.
+
+Hotkeys
+-------
+1 2 3 4 5 6 7 8  select hotbar slots 1-8. Slots above the player's currently
+unlocked count are ignored until a satchel (or other upgrade) unlocks them.
+Keybinds can be changed in the game's keybind menu.
+
+Troubleshooting
+---------------
+- "Steam is running": close Steam fully and rerun the installer.
+- "Windows cannot find 'WINEDLLOVERRIDES=winhttp=n,b'": Steam is trying to run
+  the Proton variable as a program. Clear CRACK's Launch Options in Steam
+  (Properties > Launch Options), or rerun install-windows.bat.
+- Game does not load BepInEx on Linux: confirm the launch option is
+  `./run_bepinex.sh %command%` and that BepInEx/LogOutput.log is created.
+- Game does not load BepInEx on Windows: Launch Options must be empty; check
+  that winhttp.dll and BepInEx/ are in the game folder.
+- Multi-library setups: if the installer cannot find the game, use GAME_DIR
+  (Linux) or -GameDir (Windows).
+- The game logs "[ModDetection] Mods detected (BepInEx.Preloader), blocked
+  until restart". This is CRACK's own mod detection: it marks the save/session
+  as modded and disables leaderboard uploads and modded-host co-op. Offline
+  play still works.
+
+Uninstall
+---------
+1. Remove the Steam launch option (Properties > Launch Options).
+2. Delete BepInEx/plugins/CrackHotbar8/CrackHotbar8.dll.
+   The bundled BepInEx can be left in place; other mods may use it.
+No save files or game files are altered by this mod.
+
+Licenses
+--------
+This mod is MIT. BepInEx 5.4.23.6 and Harmony are MIT; see licenses/ and
+THIRD_PARTY_NOTICES.md.
+
+Disclaimer
+----------
+This mod is 100% vibe coded. No ownership is claimed over CRACK, its code, or
+its assets. All rights remain with Rafoli and their respective owners.
