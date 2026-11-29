@@ -29,8 +29,8 @@ The release zip includes BepInEx 5.4.23.6 for Linux and Windows, so there is no
 separate download.
 
 1. Close Steam completely (Steam → Exit).
-2. Download the standalone zip from
-   [Releases](https://github.com/Grokent/crack_more_satchels/releases/latest)
+2. Download
+   [CrackHotbar8-1.1.3.zip](https://github.com/Grokent/crack_more_satchels/releases/latest/download/CrackHotbar8-1.1.3.zip)
    and extract it into the CRACK game folder (the folder containing
    `CRACK.x86_64` or `CRACK.exe`).
 3. Run the installer for your OS:
